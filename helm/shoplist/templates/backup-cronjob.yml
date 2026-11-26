@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: postgres-backup
+  name: backup
   namespace: {{ .Release.Namespace }}
 spec:
   schedule: {{ .Values.backup.schedule | quote }}
@@ -17,12 +17,19 @@ spec:
                 - /bin/sh
                 - -c
                 - |
+                  set -e
                   FILE="/backup/backup-$(date +%Y%m%d-%H%M%S).sql"
                   pg_dump -h postgres -U "$POSTGRES_USER" "$POSTGRES_DB" > "$FILE"
                   echo "backup saved: $FILE"
               envFrom:
                 - secretRef:
                     name: postgres-secret
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres-secret
+                      key: POSTGRES_PASSWORD
               volumeMounts:
                 - name: backup-storage
                   mountPath: /backup
