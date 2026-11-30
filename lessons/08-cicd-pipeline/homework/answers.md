@@ -26,3 +26,4 @@ CI הוא בדיקה ובנייה אוטומטית של כל שינוי מיד �
 
 ## 9. מה עשיתי ביד ב-ד6
 הפכתי את ה-packages לציבוריים ביד, העתקתי את התגית מדף הסיכום להרצת הפקודה, והרצתי את helm upgrade בעצמי. הייתי רוצה שה-pipeline או כלי כמו Argo CD ישימו לבד את התגית החדשה ויתקינו ב-cluster בכל שינוי, בלי העתקה והרצה ידנית.
+בנוסף, ה-helm upgrade רץ וה-image הנכון הוגדר (ghcr.io/brachabeker/shoplist-backend:745996f), אבל ה-pods החדשים נשארו ב-ImagePullBackOff כי Docker Desktop לא הצליח למשוך את ה-image מ-ghcr.io. קיבלתי שגיאות של DNS ושל Docker, בדקתי עם nslookup ועם docker pull, וסביר שהבעיה נובעת מהרשת או מהסינון אצלי. ה-pipeline עצמו עבד, וה-images נמצאים ב-ghcr.io.
