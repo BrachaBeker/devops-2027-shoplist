@@ -1,0 +1,13 @@
+﻿imagePullPolicy: IfNotPresent
+backend:
+  image:
+    repository: ghcr.io/brachabeker/shoplist-backend
+    tag: latest
+stats:
+  image:
+    repository: ghcr.io/brachabeker/shoplist-stats
+    tag: latest
+frontend:
+  image:
+    repository: ghcr.io/brachabeker/shoplist-frontend
+    tag: latest
